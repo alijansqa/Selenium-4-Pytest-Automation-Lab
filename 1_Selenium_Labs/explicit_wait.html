@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Explicit Wait Practice Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; background-color: #f4f4f9; }
+    .box { background: white; padding: 20px; border-radius: 8px; max-width: 650px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .row { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+    p { margin: 0 0 10px 0; color: #333; font-weight: bold; }
+    button { background-color: #008cba; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+    button:disabled { background-color: #cccccc; cursor: not-allowed; }
+    .hidden { display: none; }
+    #h2 { font-weight: bold; font-size: 1.2em; margin-left: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Explicit Wait Practice</h2>
+
+  <!-- 1. Text change with button click and countdown -->
+  <div class="row">
+    <p id="instruction">Selenium Webdriver will be populated inplace of "site" 10 Seconds</p>
+    <button id="populate-btn" onclick="startTextTimer()">Change Text to Selenium Webdriver</button>
+    <span id="h2">site</span>
+  </div>
+
+  <!-- 2. Button is displayed after 10 seconds -->
+  <div class="row">
+    <p>The button will be Displayed in 10 Seconds</p>
+    <button onclick="startDisplayTimer()">Display button after 10 seconds</button>
+    <br><br>
+    <button id="hidden" class="hidden">Displayed button</button>
+  </div>
+
+  <!-- 3. Button is enabled after 10 seconds -->
+  <div class="row">
+    <p>The button will be enabled in 10 Seconds</p>
+    <button onclick="startEnableTimer()">Enable button after 10 seconds</button>
+    <br><br>
+    <button id="disable" disabled>Button</button>
+  </div>
+
+  <!-- 4. Checkbox is checked after 10 seconds -->
+  <div class="row">
+    <p>The checkbox will be checked in 10 Seconds</p>
+    <button onclick="startCheckTimer()">Check Checkbox after 10 seconds</button>
+    <br><br>
+    <input type="checkbox" id="ch"> <label for="ch">checkbox</label>
+  </div>
+</div>
+
+<script>
+  function startTextTimer() {
+    let timeLeft = 10;
+    let instruction = document.getElementById("instruction");
+
+    let countdown = setInterval(function() {
+      timeLeft--;
+      instruction.innerText = `Selenium Webdriver will be populated inplace of "site" ${timeLeft} Seconds`;
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        document.getElementById("h2").innerText = "Selenium Webdriver";
+      }
+    }, 1000);
+  }
+
+  function startDisplayTimer() {
+    setTimeout(function() {
+      document.getElementById("hidden").classList.remove("hidden");
+    }, 10000);
+  }
+
+  function startEnableTimer() {
+    setTimeout(function() {
+      document.getElementById("disable").removeAttribute("disabled");
+    }, 10000);
+  }
+
+  function startCheckTimer() {
+    setTimeout(function() {
+      document.getElementById("ch").checked = true;
+    }, 10000);
+  }
+</script>
+
+</body>
+</html>
